@@ -21,6 +21,14 @@ Ubuntu NTFS vs ext4 (mismo KIOXIA): NTFS gana escritura secuencial (2025 vs 1014
 Discos en Ubuntu: `disco_datos` = NTFS "Nuevo vol" (BitLocker desbloqueado, driver **ntfs3**); `disco_datos_ext4` = ~/benchris_tmp en la partición ext4 de Ubuntu (también en el KIOXIA). El UMIS (C:) tiene BitLocker y no se montó: `disco_sistema` no se midió en Linux.
 Resultados Linux: discos de `linux_..._20261212-130119`, apps de `linux_..._20261212-131608`, combinados en `linux_..._20261212-131608_combinada` (es la que toma compare.py).
 
+## Desinstalación de Ubuntu (12/12/2026)
+Chris decidió quedarse solo con Windows: Ubuntu no gana lo suficiente como para justificar usar software alternativo (Bitwig en vez de Ableton/Rekordbox).
+- Layout previo: disco 0 UMIS = ESP Windows 200 MB + C: (BitLocker TPM, PCR 7/11) + Recovery. Disco 1 KIOXIA = MSR + D: 180 GB (BitLocker, auto-unlock) + ESP Ubuntu 1,05 GB (part 3) + Linux ext4 ~296 GB (part 4). No era WSL (sin distros).
+- [x] Paso 1: BitLocker de C: suspendido por 2 reinicios, `{bootmgr}` primero en `{fwbootmgr}`, entrada `ubuntu` (shimx64.efi) borrada con bcdedit. Windows arranca directo.
+- [ ] Paso 2: diskpart `delete partition override` de las particiones 4 y 3 del disco 1, y `Resize-Partition` de D: a SizeMax (~477 GiB). Nada del home de Ubuntu hacía falta.
+- [ ] Rotar la clave de recuperación de C: (quedó expuesta en el chat).
+- Desde ahora el benchmark Linux no se puede volver a correr en esta PC.
+
 ## Advertencias
 - Umbral de "listo" del DAW: 15% de CPU en Windows (Ableton) vs **40%** en Ubuntu (Bitwig en reposo usa 20–30%, con 15% nunca se estabilizaba). La comparación DAW es aproximada; además son programas distintos. 1 de 5 iteraciones de Bitwig abrió un proyecto con motor de audio (15.9 s).
 - Escritura en ext4 sospechosa: en kernel 7.0 O_DIRECT sobre ext4 pasa por la page cache (verificado con /proc/diskstats); `rand_read_4k` se corrigió leyendo cada bloque una sola vez, pero `seq_write` en ext4 puede no ser comparable.
