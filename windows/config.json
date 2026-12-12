@@ -30,7 +30,7 @@
       "args": [],
       "process_names": ["rekordbox"],
       "window_title_regex": "rekordbox",
-      "cpu_idle_pct": 15, "settle_s": 4, "timeout_s": 240, "est_s": 45
+      "cpu_idle_pct": 15, "settle_s": 4, "timeout_s": 240, "est_s": 45, "close_timeout_s": 90
     },
     {
       "label": "ableton",

@@ -1,0 +1,2473 @@
+{
+    "schema_version":  1,
+    "run_id":  "c6c4723d-7c79-4042-b717-84382372837a",
+    "os":  "windows",
+    "started_at":  "2026-12-12T12:13:15.7764182-03:00",
+    "finished_at":  "2026-12-12T12:23:50.3329326-03:00",
+    "system":  {
+                   "hostname":  "LAPTOPCHRIS",
+                   "os_family":  "windows",
+                   "os_name":  "Microsoft Windows 11 Home",
+                   "kernel":  "10.0.26300 build 26300",
+                   "cpu_model":  "AMD Ryzen 7 7735HS with Radeon Graphics",
+                   "cpu_logical":  16,
+                   "ram_gb":  35.7,
+                   "power_profile":  "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+                   "defender_realtime":  true,
+                   "powershell":  "5.1.26100.9818",
+                   "uptime_s":  949,
+                   "disks":  [
+                                 {
+                                     "label":  "disco_sistema",
+                                     "path":  "C:\\benchris_tmp",
+                                     "fs":  "NTFS",
+                                     "total_gb":  510.9,
+                                     "free_gb":  246.4,
+                                     "model":  "UMIS RPJYJ512MML1QWY",
+                                     "bus":  "NVMe",
+                                     "media":  "SSD"
+                                 },
+                                 {
+                                     "label":  "disco_datos",
+                                     "path":  "D:\\benchris_tmp",
+                                     "fs":  "NTFS",
+                                     "total_gb":  193.3,
+                                     "free_gb":  20.4,
+                                     "model":  "KBG50ZNT512G LS KIOXIA",
+                                     "bus":  "NVMe",
+                                     "media":  "SSD"
+                                 }
+                             ]
+               },
+    "config":  {
+                   "disks":  [
+                                 {
+                                     "label":  "disco_sistema",
+                                     "path":  "C:\\benchris_tmp"
+                                 },
+                                 {
+                                     "label":  "disco_datos",
+                                     "path":  "D:\\benchris_tmp"
+                                 }
+                             ],
+                   "apps":  [
+                                {
+                                    "label":  "chrome",
+                                    "group":  "chrome",
+                                    "candidates":  [
+                                                       "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+                                                       "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"
+                                                   ],
+                                    "args":  [
+                                                 "--user-data-dir={TEMP}\\benchris-chrome-profile",
+                                                 "--no-first-run",
+                                                 "--no-default-browser-check",
+                                                 "about:blank"
+                                             ],
+                                    "process_names":  [
+                                                          "chrome"
+                                                      ],
+                                    "require_closed":  true,
+                                    "window_title_regex":  "",
+                                    "cpu_idle_pct":  10,
+                                    "settle_s":  3,
+                                    "timeout_s":  120,
+                                    "est_s":  15
+                                },
+                                {
+                                    "label":  "rekordbox",
+                                    "group":  "rekordbox",
+                                    "candidates":  [
+                                                       "C:\\Program Files\\rekordbox\\rekordbox *\\rekordbox.exe",
+                                                       "C:\\Program Files\\Pioneer\\rekordbox *\\rekordbox.exe"
+                                                   ],
+                                    "args":  [
+
+                                             ],
+                                    "process_names":  [
+                                                          "rekordbox"
+                                                      ],
+                                    "window_title_regex":  "rekordbox",
+                                    "cpu_idle_pct":  15,
+                                    "settle_s":  4,
+                                    "timeout_s":  240,
+                                    "est_s":  45,
+                                    "close_timeout_s":  90
+                                },
+                                {
+                                    "label":  "ableton",
+                                    "group":  "daw",
+                                    "candidates":  [
+                                                       "C:\\ProgramData\\Ableton\\Live 12*\\Program\\Ableton Live 12*.exe",
+                                                       "C:\\ProgramData\\Ableton\\Live 11*\\Program\\Ableton Live 11*.exe"
+                                                   ],
+                                    "args":  [
+
+                                             ],
+                                    "process_names":  [
+                                                          "Ableton Live*",
+                                                          "Ableton Index"
+                                                      ],
+                                    "window_title_regex":  "Ableton Live",
+                                    "cpu_idle_pct":  15,
+                                    "settle_s":  4,
+                                    "timeout_s":  240,
+                                    "est_s":  40,
+                                    "save":  {
+                                                 "enabled":  false,
+                                                 "file":  "%USERPROFILE%\\Music\\Ableton\\Bench Project\\Bench.als",
+                                                 "timeout_s":  60
+                                             }
+                                }
+                            ],
+                   "disk":  {
+                                "seq_size_mb":  1024,
+                                "block_kb":  1024,
+                                "random_duration_s":  10,
+                                "small_count":  500,
+                                "small_size_kb":  32,
+                                "save_sizes_mb":  [
+                                                      5,
+                                                      100
+                                                  ]
+                            },
+                   "iterations":  5,
+                   "quick":  false
+               },
+    "samples":  [
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  2904.9247716826726,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.36962809999999996,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  3304.2856303178633,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.3249543,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  14527.290487132608,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.0688359609030837,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  966.91768494379608,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  13439.487364193981,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  8242.7319710844968,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.0060563,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.076164,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  3162.4171624471328,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.339532,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  3290.4193719303867,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.3263237,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  14701.04305615765,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.068022384274369019,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  1000.2486618173278,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  12910.255648882361,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  8276.4739572470462,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.0066444999999999994,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.080059499999999992,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  2989.905734063298,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.3591223,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  3303.091267836829,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.32507179999999997,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  14426.727463913763,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.069315789218403548,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  1001.598350647964,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  12140.077065209211,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  8048.2120092200321,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.0056803999999999995,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.0895417,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  3177.1795958271291,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.3379544,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  3329.4547249624648,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.3224978,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  14553.912244047437,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.068710047390109885,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  1037.3471961646369,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  12335.140842638142,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  8345.39242538802,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.0058804,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.078906999999999991,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  3232.125492009252,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.3322092,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  3257.9915811946234,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.32957169999999997,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  15131.895322074935,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.0660855747885835,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  1048.042696421018,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  12776.581038020551,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  8303.50989363204,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.0060618999999999994,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_sistema",
+                        "group":  "disco_sistema",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.0863545,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  1873.6487578508445,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.5730753,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  2406.2066913111917,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.4462384,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  13397.847396922598,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.074638855808261684,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  844.893589876823,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  10346.226110563912,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  7934.9083597433546,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.0062090999999999995,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.08921359999999999,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  2170.6431075719279,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.4946653,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  2457.0374413023874,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.43700669999999997,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  13404.450903534273,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.074602086068019088,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  858.64563419910007,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  9868.1029361553483,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  7657.87083622418,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.0070431,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.16819109999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  2378.9808468150659,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.4513453,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  2493.3467458413329,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.4306428,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  13290.760399909032,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.0752402398290804,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  881.23895146664609,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  10589.65306178639,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  4994.266581963906,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.0122305,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.20623909999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  2273.2777453147364,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.472332,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  2414.0177632592131,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.4447945,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  13384.105524987111,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.074715489812380492,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  878.30812559735944,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  10562.651309980016,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  7817.7281056706679,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.0114083,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.17933549999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  2134.2635924556116,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.5030971,
+                                      "size_mb":  1024,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  2487.6781069453723,
+                        "unit":  "MB/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "seconds":  0.43162409999999996,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  13309.229151582931,
+                        "unit":  "IOPS",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "avg_latency_ms":  0.075135831580528847,
+                                      "io_mode":  "direct"
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  868.430820192962,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  10401.497815685459,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  8025.0381189310647,
+                        "unit":  "files/s",
+                        "higher_is_better":  true,
+                        "extra":  {
+                                      "count":  500,
+                                      "size_kb":  32
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.0116131,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_datos",
+                        "group":  "disco_datos",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.1672102,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  0.5995113,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  10,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  0.3147005,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  0.22286799999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.5223862,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  10,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.2602258,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  0.20633459999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.5227149,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  10,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.2587346,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  0.2197246,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.531633,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  10,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.2713253,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  0.2062163,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.52330409999999994,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  10,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.25768779999999997,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  0.215077,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.52213179999999992,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  10,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.2651395,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "group":  "chrome",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  0.2192202,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  155.70127979999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  1,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  153.1629652,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  7.4247302,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  19.6720439,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  1,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  17.7062497,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  8.08262,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  20.420471199999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  1,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  18.4567896,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  7.5200192999999995,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  26.6024432,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  1,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  24.3530585,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  7.4865980999999993,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  20.4028451,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  1,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  19.838783499999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  10.4609287,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  63.713148999999994,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  1,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  61.4556864,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "group":  "rekordbox",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  6.3556427,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  4.3508473,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  2,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  4.3508473,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  0,
+                        "warmup":  true,
+                        "value":  1.5189450999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  4.0835792,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  2,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  4.0835792,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  1,
+                        "warmup":  false,
+                        "value":  1.5246583,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  4.3103245999999995,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  2,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  4.3103245999999995,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  2,
+                        "warmup":  false,
+                        "value":  1.7261786,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  4.0771169999999994,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  2,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  4.0771169999999994,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  3,
+                        "warmup":  false,
+                        "value":  1.4911060999999999,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  4.3183058,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  2,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  4.3183058,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  4,
+                        "warmup":  false,
+                        "value":  1.5168857999999998,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  4.3315471,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "pids":  2,
+                                      "timed_out":  false,
+                                      "window_detection":  "MainWindowHandle"
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  4.3315471,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+
+                                  }
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "group":  "daw",
+                        "iteration":  5,
+                        "warmup":  false,
+                        "value":  1.524038,
+                        "unit":  "s",
+                        "higher_is_better":  false,
+                        "extra":  {
+                                      "method":  "graceful"
+                                  }
+                    }
+                ],
+    "summary":  [
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_sistema",
+                        "unit":  "MB/s",
+                        "n":  5,
+                        "mean":  3093.3105512058969,
+                        "median":  3162.4171624471328,
+                        "stdev":  138.97939261634411,
+                        "min":  2904.9247716826726,
+                        "max":  3232.125492009252,
+                        "p95":  3232.125492009252,
+                        "cv_pct":  4.4929013856098079
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_sistema",
+                        "unit":  "MB/s",
+                        "n":  5,
+                        "mean":  3297.0485152484339,
+                        "median":  3303.091267836829,
+                        "stdev":  26.021350657764547,
+                        "min":  3257.9915811946234,
+                        "max":  3329.4547249624648,
+                        "p95":  3329.4547249624648,
+                        "cv_pct":  0.78923165787276339
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_sistema",
+                        "unit":  "IOPS",
+                        "n":  5,
+                        "mean":  14668.173714665279,
+                        "median":  14553.912244047437,
+                        "stdev":  277.18143077164996,
+                        "min":  14426.727463913763,
+                        "max":  15131.895322074935,
+                        "p95":  15131.895322074935,
+                        "cv_pct":  1.8896792209007127
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_sistema",
+                        "unit":  "files/s",
+                        "n":  5,
+                        "mean":  1010.8309179989485,
+                        "median":  1001.598350647964,
+                        "stdev":  32.455453872320938,
+                        "min":  966.91768494379608,
+                        "max":  1048.042696421018,
+                        "p95":  1048.042696421018,
+                        "cv_pct":  3.210769802784633
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_sistema",
+                        "unit":  "files/s",
+                        "n":  5,
+                        "mean":  12720.308391788849,
+                        "median":  12776.581038020551,
+                        "stdev":  510.26644971134886,
+                        "min":  12140.077065209211,
+                        "max":  13439.487364193981,
+                        "p95":  13439.487364193981,
+                        "cv_pct":  4.0114314369982846
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_sistema",
+                        "unit":  "files/s",
+                        "n":  5,
+                        "mean":  8243.2640513143251,
+                        "median":  8276.4739572470462,
+                        "stdev":  115.33456376352704,
+                        "min":  8048.2120092200321,
+                        "max":  8345.39242538802,
+                        "p95":  8345.39242538802,
+                        "cv_pct":  1.3991370778076413
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_sistema",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.0060646999999999993,
+                        "median":  0.0060563,
+                        "stdev":  0.00035982614552030527,
+                        "min":  0.0056803999999999995,
+                        "max":  0.0066444999999999994,
+                        "p95":  0.0066444999999999994,
+                        "cv_pct":  5.9331235761093764
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_sistema",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.082205339999999988,
+                        "median":  0.080059499999999992,
+                        "stdev":  0.0055457004023838187,
+                        "min":  0.076164,
+                        "max":  0.0895417,
+                        "p95":  0.0895417,
+                        "cv_pct":  6.7461559095599135
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_write",
+                        "target":  "disco_datos",
+                        "unit":  "MB/s",
+                        "n":  5,
+                        "mean":  2166.1628100016374,
+                        "median":  2170.6431075719279,
+                        "stdev":  189.31932680810417,
+                        "min":  1873.6487578508445,
+                        "max":  2378.9808468150659,
+                        "p95":  2378.9808468150659,
+                        "cv_pct":  8.7398475282640948
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "seq_read",
+                        "target":  "disco_datos",
+                        "unit":  "MB/s",
+                        "n":  5,
+                        "mean":  2451.6573497318996,
+                        "median":  2457.0374413023874,
+                        "stdev":  40.456602996972954,
+                        "min":  2406.2066913111917,
+                        "max":  2493.3467458413329,
+                        "p95":  2493.3467458413329,
+                        "cv_pct":  1.650173626481575
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "rand_read_4k",
+                        "target":  "disco_datos",
+                        "unit":  "IOPS",
+                        "n":  5,
+                        "mean":  13357.278675387188,
+                        "median":  13384.105524987111,
+                        "stdev":  53.207513203585513,
+                        "min":  13290.760399909032,
+                        "max":  13404.450903534273,
+                        "p95":  13404.450903534273,
+                        "cv_pct":  0.39834096822153175
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_create_fsync",
+                        "target":  "disco_datos",
+                        "unit":  "files/s",
+                        "n":  5,
+                        "mean":  866.30342426657808,
+                        "median":  868.430820192962,
+                        "stdev":  14.905799186282634,
+                        "min":  844.893589876823,
+                        "max":  881.23895146664609,
+                        "p95":  881.23895146664609,
+                        "cv_pct":  1.7206210628685954
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_read_cached",
+                        "target":  "disco_datos",
+                        "unit":  "files/s",
+                        "n":  5,
+                        "mean":  10353.626246834225,
+                        "median":  10401.497815685459,
+                        "stdev":  290.46491558071182,
+                        "min":  9868.1029361553483,
+                        "max":  10589.65306178639,
+                        "p95":  10589.65306178639,
+                        "cv_pct":  2.8054413850367235
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "small_delete",
+                        "target":  "disco_datos",
+                        "unit":  "files/s",
+                        "n":  5,
+                        "mean":  7285.9624005066344,
+                        "median":  7817.7281056706679,
+                        "stdev":  1288.4413209423774,
+                        "min":  4994.266581963906,
+                        "max":  8025.0381189310647,
+                        "p95":  8025.0381189310647,
+                        "cv_pct":  17.683886494566384
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_5MB",
+                        "target":  "disco_datos",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.0097008199999999989,
+                        "median":  0.0114083,
+                        "stdev":  0.002838448863728216,
+                        "min":  0.0062090999999999995,
+                        "max":  0.0122305,
+                        "p95":  0.0122305,
+                        "cv_pct":  29.259885903750575
+                    },
+                    {
+                        "category":  "disk",
+                        "test":  "save_sim_100MB",
+                        "target":  "disco_datos",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.1620379,
+                        "median":  0.16819109999999998,
+                        "stdev":  0.043649015668225551,
+                        "min":  0.08921359999999999,
+                        "max":  0.20623909999999998,
+                        "p95":  0.20623909999999998,
+                        "cv_pct":  26.937534779348255
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "chrome",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.524434,
+                        "median":  0.5227149,
+                        "stdev":  0.0040481844541720427,
+                        "min":  0.52213179999999992,
+                        "max":  0.531633,
+                        "p95":  0.531633,
+                        "cv_pct":  0.771914951008524
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "chrome",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.2626226,
+                        "median":  0.2602258,
+                        "stdev":  0.0056410375415343614,
+                        "min":  0.25768779999999997,
+                        "max":  0.2713253,
+                        "p95":  0.2713253,
+                        "cv_pct":  2.1479634812595574
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "chrome",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  0.21331453999999997,
+                        "median":  0.215077,
+                        "stdev":  0.0066741390454499883,
+                        "min":  0.2062163,
+                        "max":  0.2197246,
+                        "p95":  0.2197246,
+                        "cv_pct":  3.1287783033683447
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "rekordbox",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  30.16219048,
+                        "median":  20.420471199999998,
+                        "stdev":  18.963963920779882,
+                        "min":  19.6720439,
+                        "max":  63.713148999999994,
+                        "p95":  63.713148999999994,
+                        "cv_pct":  62.873298056235477
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "rekordbox",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  28.362113540000003,
+                        "median":  19.838783499999998,
+                        "stdev":  18.678645015482257,
+                        "min":  17.7062497,
+                        "max":  61.4556864,
+                        "p95":  61.4556864,
+                        "cv_pct":  65.85773302521747
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "rekordbox",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  7.9811617600000009,
+                        "median":  7.5200192999999995,
+                        "stdev":  1.5214381065139977,
+                        "min":  6.3556427,
+                        "max":  10.4609287,
+                        "p95":  10.4609287,
+                        "cv_pct":  19.062865185105554
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_ready",
+                        "target":  "ableton",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  4.22417474,
+                        "median":  4.3103245999999995,
+                        "stdev":  0.13153361099782832,
+                        "min":  4.0771169999999994,
+                        "max":  4.3315471,
+                        "p95":  4.3315471,
+                        "cv_pct":  3.113829779632372
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "launch_window",
+                        "target":  "ableton",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  4.22417474,
+                        "median":  4.3103245999999995,
+                        "stdev":  0.13153361099782832,
+                        "min":  4.0771169999999994,
+                        "max":  4.3315471,
+                        "p95":  4.3315471,
+                        "cv_pct":  3.113829779632372
+                    },
+                    {
+                        "category":  "app",
+                        "test":  "close",
+                        "target":  "ableton",
+                        "unit":  "s",
+                        "n":  5,
+                        "mean":  1.55657336,
+                        "median":  1.524038,
+                        "stdev":  0.095791600220546461,
+                        "min":  1.4911060999999999,
+                        "max":  1.7261786,
+                        "p95":  1.7261786,
+                        "cv_pct":  6.1540048597867854
+                    }
+                ]
+}

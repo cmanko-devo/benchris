@@ -15,14 +15,18 @@
 #>
 [CmdletBinding()]
 param(
-  [string]$Config = (Join-Path $PSScriptRoot 'config.json'),
-  [string]$OutputDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'results'),
+  [string]$Config = '',
+  [string]$OutputDir = '',
   [int]$Iterations = 0,
   [ValidateSet('', 'disk', 'apps')][string]$Only = '',
   [switch]$Quick,
   [switch]$Yes
 )
 $ErrorActionPreference = 'Stop'
+# En PowerShell 5.1 $PSScriptRoot esta vacio dentro de param(): se resuelve aca
+$ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $Config) { $Config = Join-Path $ScriptDir 'config.json' }
+if (-not $OutputDir) { $OutputDir = Join-Path (Split-Path $ScriptDir -Parent) 'results' }
 $Inv = [Globalization.CultureInfo]::InvariantCulture
 $SchemaVersion = 1
 
@@ -247,7 +251,7 @@ function Invoke-AppRun($app, [string]$exe) {
       $pct = 100.0 * [math]::Max(0, $cpu - $lastCpu) / ($now - $lastT)
       Show-Progress ('{0}: {1,5:N1}s CPU {2,4:N0}% ventana={3}' -f $app.label, $now, $pct, $(if ($tWin) { 'si' } else { 'no' }))
       if ($null -ne $tWin -and $procs.Count) {
-        if ($pct -lt $thr) { if ($null -eq $lowSince) { $lowSince = $lastT }; if ($now - $lowSince -ge $settle) { $tReady = $lowSince; break } } else { $lowSince = $null }
+        if ($pct -lt $thr) { if ($null -eq $lowSince) { $lowSince = [math]::Max($lastT, $tWin) }; if ($now - $lowSince -ge $settle) { $tReady = $lowSince; break } } else { $lowSince = $null }
       }
     }
     $lastCpu = $cpu; $lastT = $now
