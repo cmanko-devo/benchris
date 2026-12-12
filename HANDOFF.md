@@ -25,7 +25,7 @@ Resultados Linux: discos de `linux_..._20261212-130119`, apps de `linux_..._2026
 Chris decidió quedarse solo con Windows: Ubuntu no gana lo suficiente como para justificar usar software alternativo (Bitwig en vez de Ableton/Rekordbox).
 - Layout previo: disco 0 UMIS = ESP Windows 200 MB + C: (BitLocker TPM, PCR 7/11) + Recovery. Disco 1 KIOXIA = MSR + D: 180 GB (BitLocker, auto-unlock) + ESP Ubuntu 1,05 GB (part 3) + Linux ext4 ~296 GB (part 4). No era WSL (sin distros).
 - [x] Paso 1: BitLocker de C: suspendido por 2 reinicios, `{bootmgr}` primero en `{fwbootmgr}`, entrada `ubuntu` (shimx64.efi) borrada con bcdedit. Windows arranca directo.
-- [ ] Paso 2: diskpart `delete partition override` de las particiones 4 y 3 del disco 1, y `Resize-Partition` de D: a SizeMax (~477 GiB). Nada del home de Ubuntu hacía falta.
+- [x] Paso 2 (hecho, D: = 512.093.392.896 B ≈ 476,9 GiB, libres 339,2 GB): diskpart `delete partition override` de las particiones 4 y 3 del disco 1, y `Resize-Partition` de D: a SizeMax (~477 GiB). Nada del home de Ubuntu hacía falta.
 - [ ] Rotar la clave de recuperación de C: (quedó expuesta en el chat).
 - Desde ahora el benchmark Linux no se puede volver a correr en esta PC.
 
