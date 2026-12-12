@@ -1,8 +1,16 @@
 {
   "iterations": 5,
   "disks": [
-    { "label": "disco_sistema", "path": "~/benchris_tmp" },
-    { "label": "disco_datos",   "path": "/mnt/datos/benchris_tmp" }
+    {
+      "label": "disco_datos",
+      "path": "/run/media/cmanko/Nuevo vol/benchris_tmp",
+      "note": "KIOXIA KBG50ZNT512G, NTFS (BitLocker desbloqueado) via ntfs3 = D: en Windows"
+    },
+    {
+      "label": "disco_datos_ext4",
+      "path": "~/benchris_tmp",
+      "note": "KIOXIA KBG50ZNT512G, particion ext4 de Ubuntu (sin equivalente en Windows). disco_sistema (UMIS, C:) esta cifrado con BitLocker y no montado"
+    }
   ],
   "disk": {
     "seq_size_mb": 1024,
@@ -10,14 +18,36 @@
     "random_duration_s": 10,
     "small_count": 500,
     "small_size_kb": 32,
-    "save_sizes_mb": [5, 100]
+    "save_sizes_mb": [
+      5,
+      100
+    ]
   },
   "apps": [
     {
       "label": "chrome",
       "group": "chrome",
-      "candidates": [["google-chrome"], ["google-chrome-stable"], ["chromium"], ["chromium-browser"]],
-      "args": ["--user-data-dir=/tmp/benchris-chrome-profile", "--no-first-run", "--no-default-browser-check", "--ozone-platform=x11", "about:blank"],
+      "candidates": [
+        [
+          "google-chrome"
+        ],
+        [
+          "google-chrome-stable"
+        ],
+        [
+          "chromium"
+        ],
+        [
+          "chromium-browser"
+        ]
+      ],
+      "args": [
+        "--user-data-dir=/tmp/benchris-chrome-profile",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--ozone-platform=x11",
+        "about:blank"
+      ],
       "process_regex": "benchris-chrome-profile",
       "window_title_regex": "",
       "cpu_idle_pct": 10,
@@ -28,15 +58,31 @@
     {
       "label": "bitwig",
       "group": "daw",
-      "candidates": [["bitwig-studio"], ["/opt/bitwig-studio/bitwig-studio"], ["flatpak", "run", "com.bitwig.BitwigStudio"]],
+      "candidates": [
+        [
+          "bitwig-studio"
+        ],
+        [
+          "/opt/bitwig-studio/bitwig-studio"
+        ],
+        [
+          "flatpak",
+          "run",
+          "com.bitwig.BitwigStudio"
+        ]
+      ],
       "args": [],
-      "process_regex": "bitwig|BitwigStudio",
+      "process_regex": "/opt/bitwig-studio/(bin/|bitwig-studio)",
       "window_title_regex": "Bitwig",
       "cpu_idle_pct": 15,
       "settle_s": 4,
       "timeout_s": 240,
       "est_s": 40,
-      "save": { "enabled": false, "file": "~/Bitwig Studio/Projects/Bench/Bench.bwproject", "timeout_s": 60 }
+      "save": {
+        "enabled": false,
+        "file": "~/Bitwig Studio/Projects/Bench/Bench.bwproject",
+        "timeout_s": 60
+      }
     }
   ]
 }

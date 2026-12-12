@@ -161,8 +161,14 @@ def disk_info(path):
         info["device"] = src[0]
         info["fs"] = src[1] if len(src) > 1 else ""
         info["mount_options"] = src[2] if len(src) > 2 else ""
-        parent = run(["lsblk", "-no", "PKNAME", src[0]]).splitlines()
-        dev = "/dev/" + parent[0] if parent and parent[0] else src[0]
+        # subir hasta el disco fisico (atraviesa particion, dm-crypt/BitLocker, LVM)
+        dev = src[0]
+        for line in run(["lsblk", "-nsro", "NAME,TYPE", src[0]]).splitlines():
+            parts = line.split()
+            if len(parts) == 2 and parts[1] == "disk":
+                dev = "/dev/" + parts[0]
+                break
+        info["disk_device"] = dev
         out = run(["lsblk", "-dno", "MODEL,ROTA,TRAN,SIZE", "-P", dev])
         for k, v in re.findall(r'(\w+)="([^"]*)"', out):
             info[k.lower()] = v.strip()
@@ -294,9 +300,20 @@ def rand_read(path, duration_s, seed):
     ops = 0
     t = time.perf_counter()
     end = t + duration_s
+    # Sin repeticion: en algunos FS/kernels (p.ej. ext4 en kernel 7.x) O_DIRECT cae a buffered y un
+    # bloque ya leido sale de la page cache. Leyendo cada bloque una sola vez (y desalojando la cache
+    # al agotar la permutacion) toda lectura va al disco, con O_DIRECT real o sin el.
+    order = list(range(nblk))
+    rnd.shuffle(order)
+    k = 0
     try:
         while True:
-            os.preadv(fd, [buf], rnd.randrange(nblk) * bs)
+            if k == nblk:
+                os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+                rnd.shuffle(order)
+                k = 0
+            os.preadv(fd, [buf], order[k] * bs)
+            k += 1
             ops += 1
             if (ops & 63) == 0 and time.perf_counter() >= end:
                 break
@@ -366,6 +383,8 @@ def proc_table():
             rp = st.rindex(")")
             comm = st[st.index("(") + 1:rp]
             fields = st[rp + 2:].split()
+            if fields[0] in ("Z", "X"):  # zombies/muertos no cuentan como app viva
+                continue
             ppid = int(fields[1])
             cpu = int(fields[11]) + int(fields[12])
             start = int(fields[19]) / CLK
@@ -444,13 +463,20 @@ def app_run(app, prog, warmup):
     last_t = None
     wid = None
     pids = set()
+    seen = exited_early = False
     while True:
         time.sleep(0.25)
         now = time.perf_counter() - t0
         if now > timeout:
             break
+        p.poll()  # cosecha el lanzador si ya termino (si no, queda zombie y parece vivo)
         table = proc_table()
         pids = match_procs(table, p.pid, regex, since)
+        if pids:
+            seen = True
+        elif seen and p.poll() is not None:
+            exited_early = True  # la app se cerro sola (o la cerro alguien) antes de estabilizarse
+            break
         if need_window and t_window is None:
             w = windows_of(pids, app.get("window_title_regex"))
             if w:
@@ -468,7 +494,8 @@ def app_run(app, prog, warmup):
                 else:
                     low_since = None
         last_cpu, last_t = cpu, now
-    res = {"window_s": t_window, "ready_s": t_ready, "timed_out": t_ready is None,
+    res = {"window_s": t_window, "ready_s": t_ready, "timed_out": t_ready is None and not exited_early,
+           "exited_early": exited_early,
            "window_detection": "wmctrl" if need_window else "none", "pids": len(pids)}
     if t_ready is not None and not need_window:
         res["window_s"] = None
@@ -639,6 +666,9 @@ def main():
                     r = app_run(app, prog, i == 0)
                     lab, grp = app["label"], app.get("group", app["label"])
                     w = i == 0
+                    if r.get("exited_early"):
+                        log(f"AVISO: {lab} #{i} se cerro antes de estabilizarse (no se cuenta)")
+                        r["ready_s"] = None
                     if r["timed_out"]:
                         log(f"AVISO: {lab} #{i} no se estabilizo antes de {app.get('timeout_s', 180)}s")
                     ex = {k: v for k, v in r.items() if k not in ("ready_s", "window_s", "save_s", "close_s")}
