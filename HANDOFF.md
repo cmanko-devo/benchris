@@ -21,6 +21,10 @@ Ubuntu NTFS vs ext4 (mismo KIOXIA): NTFS gana escritura secuencial (2025 vs 1014
 Discos en Ubuntu: `disco_datos` = NTFS "Nuevo vol" (BitLocker desbloqueado, driver **ntfs3**); `disco_datos_ext4` = ~/benchris_tmp en la partición ext4 de Ubuntu (también en el KIOXIA). El UMIS (C:) tiene BitLocker y no se montó: `disco_sistema` no se midió en Linux.
 Resultados Linux: discos de `linux_..._20261212-130119`, apps de `linux_..._20261212-131608`, combinados en `linux_..._20261212-131608_combinada` (es la que toma compare.py).
 
+## Optimización de Windows (12/12/2026, tras decidir quedarse con Windows)
+- Cambios: suspensión selectiva de USB AC 1→0, PCIe ASPM AC 2→0 (el overlay AC ya estaba en "Mejor rendimiento"), exclusiones de Defender (D:\Tracks, C:\Produccion, D:\Produccion, AppData\Roaming\Pioneer, Music\rekordbox, D:\PIONEER, D:\Rekordbox; procesos rekordbox.exe y Ableton Live 12 Suite.exe) y uTorrent/Docker fuera del inicio. Registro: `D:\ubuntu-handoff\cambios_windows_opt.txt`; **rollback** (PowerShell admin): `D:\ubuntu-handoff\rollback_windows_opt.txt` (fuera del repo).
+- Medición posterior: `results/windows_LAPTOPCHRIS_20261212-135509`, tabla en `results/windows_optimizacion.md` (`tools/compare_before_after.ps1`). Sin mejoras medibles; archivos chicos −11 a −24% (probablemente por uptime de 5 min tras 3 reinicios: hay que re-medir en reposo); Rekordbox tuvo 3/5 timeouts por un posible diálogo.
+
 ## Advertencias
 - Umbral de "listo" del DAW: 15% de CPU en Windows (Ableton) vs **40%** en Ubuntu (Bitwig en reposo usa 20–30%, con 15% nunca se estabilizaba). La comparación DAW es aproximada; además son programas distintos. 1 de 5 iteraciones de Bitwig abrió un proyecto con motor de audio (15.9 s).
 - Escritura en ext4 sospechosa: en kernel 7.0 O_DIRECT sobre ext4 pasa por la page cache (verificado con /proc/diskstats); `rand_read_4k` se corrigió leyendo cada bloque una sola vez, pero `seq_write` en ext4 puede no ser comparable.
