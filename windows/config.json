@@ -1,0 +1,46 @@
+{
+  "iterations": 5,
+  "disks": [
+    { "label": "disco_sistema", "path": "C:\\benchris_tmp" },
+    { "label": "disco_datos",   "path": "D:\\benchris_tmp" }
+  ],
+  "disk": {
+    "seq_size_mb": 1024,
+    "block_kb": 1024,
+    "random_duration_s": 10,
+    "small_count": 500,
+    "small_size_kb": 32,
+    "save_sizes_mb": [5, 100]
+  },
+  "apps": [
+    {
+      "label": "chrome",
+      "group": "chrome",
+      "candidates": ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe"],
+      "args": ["--user-data-dir={TEMP}\\benchris-chrome-profile", "--no-first-run", "--no-default-browser-check", "about:blank"],
+      "process_names": ["chrome"],
+      "require_closed": true,
+      "window_title_regex": "",
+      "cpu_idle_pct": 10, "settle_s": 3, "timeout_s": 120, "est_s": 15
+    },
+    {
+      "label": "rekordbox",
+      "group": "rekordbox",
+      "candidates": ["C:\\Program Files\\rekordbox\\rekordbox *\\rekordbox.exe", "C:\\Program Files\\Pioneer\\rekordbox *\\rekordbox.exe"],
+      "args": [],
+      "process_names": ["rekordbox"],
+      "window_title_regex": "rekordbox",
+      "cpu_idle_pct": 15, "settle_s": 4, "timeout_s": 240, "est_s": 45
+    },
+    {
+      "label": "ableton",
+      "group": "daw",
+      "candidates": ["C:\\ProgramData\\Ableton\\Live 12*\\Program\\Ableton Live 12*.exe", "C:\\ProgramData\\Ableton\\Live 11*\\Program\\Ableton Live 11*.exe"],
+      "args": [],
+      "process_names": ["Ableton Live*", "Ableton Index"],
+      "window_title_regex": "Ableton Live",
+      "cpu_idle_pct": 15, "settle_s": 4, "timeout_s": 240, "est_s": 40,
+      "save": { "enabled": false, "file": "%USERPROFILE%\\Music\\Ableton\\Bench Project\\Bench.als", "timeout_s": 60 }
+    }
+  ]
+}
