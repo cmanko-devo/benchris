@@ -1,0 +1,1906 @@
+{
+  "schema_version": 1,
+  "run_id": "17b92524-dd16-498c-a37f-9981f9709c80",
+  "os": "linux",
+  "started_at": "2026-12-12T13:01:19.028942-03:00",
+  "finished_at": "2026-12-12T13:14:36.164082-03:00",
+  "system": {
+    "hostname": "chris-manko-ubuntux",
+    "os_family": "linux",
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "cpu_model": "AMD Ryzen 7 7735HS with Radeon Graphics",
+    "cpu_logical": 16,
+    "ram_gb": 33.9,
+    "power_profile": "performance",
+    "cpu_governor": "performance",
+    "cpu_epp": "performance",
+    "session_type": "wayland",
+    "desktop": "ubuntu:GNOME",
+    "python": "3.14.4",
+    "uptime_s": 1918.75,
+    "disks": [
+      {
+        "path": "/run/media/cmanko/Nuevo vol/benchris_tmp",
+        "device": "/dev/mapper/LAPTOPCHRIS_Nuevo_vol_5_28_2026",
+        "fs": "ntfs3",
+        "mount_options": "rw,nosuid,nodev,relatime,uid=1000,gid=1000,acl,iocharset=utf8,prealloc",
+        "disk_device": "/dev/nvme1n1",
+        "model": "KBG50ZNT512G LS KIOXIA",
+        "rota": "0",
+        "tran": "nvme",
+        "size": "476,9G",
+        "media": "SSD",
+        "total_gb": 193.3,
+        "free_gb": 20.4,
+        "label": "disco_datos"
+      },
+      {
+        "path": "/home/cmanko/benchris_tmp",
+        "device": "/dev/nvme1n1p4",
+        "fs": "ext4",
+        "mount_options": "rw,relatime",
+        "disk_device": "/dev/nvme1n1",
+        "model": "KBG50ZNT512G LS KIOXIA",
+        "rota": "0",
+        "tran": "nvme",
+        "size": "476,9G",
+        "media": "SSD",
+        "total_gb": 311.6,
+        "free_gb": 263.9,
+        "label": "disco_datos_ext4"
+      }
+    ]
+  },
+  "config": {
+    "iterations": 5,
+    "disks": [
+      {
+        "label": "disco_datos",
+        "path": "/run/media/cmanko/Nuevo vol/benchris_tmp",
+        "note": "KIOXIA KBG50ZNT512G, NTFS (BitLocker desbloqueado) via ntfs3 = D: en Windows"
+      },
+      {
+        "label": "disco_datos_ext4",
+        "path": "~/benchris_tmp",
+        "note": "KIOXIA KBG50ZNT512G, particion ext4 de Ubuntu (sin equivalente en Windows). disco_sistema (UMIS, C:) esta cifrado con BitLocker y no montado"
+      }
+    ],
+    "disk": {
+      "seq_size_mb": 1024,
+      "block_kb": 1024,
+      "random_duration_s": 10,
+      "small_count": 500,
+      "small_size_kb": 32,
+      "save_sizes_mb": [
+        5,
+        100
+      ]
+    },
+    "apps": [
+      {
+        "label": "chrome",
+        "group": "chrome",
+        "candidates": [
+          [
+            "google-chrome"
+          ],
+          [
+            "google-chrome-stable"
+          ],
+          [
+            "chromium"
+          ],
+          [
+            "chromium-browser"
+          ]
+        ],
+        "args": [
+          "--user-data-dir=/tmp/benchris-chrome-profile",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--ozone-platform=x11",
+          "about:blank"
+        ],
+        "process_regex": "benchris-chrome-profile",
+        "window_title_regex": "",
+        "cpu_idle_pct": 10,
+        "settle_s": 3,
+        "timeout_s": 120,
+        "est_s": 15
+      },
+      {
+        "label": "bitwig",
+        "group": "daw",
+        "candidates": [
+          [
+            "bitwig-studio"
+          ],
+          [
+            "/opt/bitwig-studio/bitwig-studio"
+          ],
+          [
+            "flatpak",
+            "run",
+            "com.bitwig.BitwigStudio"
+          ]
+        ],
+        "args": [],
+        "process_regex": "/opt/bitwig-studio/(bin/|bitwig-studio)",
+        "window_title_regex": "Bitwig",
+        "cpu_idle_pct": 15,
+        "settle_s": 4,
+        "timeout_s": 240,
+        "est_s": 40,
+        "save": {
+          "enabled": false,
+          "file": "~/Bitwig Studio/Projects/Bench/Bench.bwproject",
+          "timeout_s": 60
+        }
+      }
+    ],
+    "quick": false
+  },
+  "samples": [
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 1926.1194058902677,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.5574637899999288,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 1585.831404567053,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6770844750001288,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 13625.563211723273,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07339146165639684,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 941.3016880758762,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 58772.99155245159,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 83876.43323748956,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.006412330000102884,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.07889297900010206,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 2025.254438966423,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.5301762600001894,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 1611.421773667058,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6663319570000112,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 13583.051651810554,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07362115860515814,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 941.6914663625655,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 61604.16759526707,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 83963.97273729848,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.007296249000091848,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.08957747099998414,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 2109.113462138711,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.5090962829999626,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 1598.9039733949705,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6715486620000775,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 13544.794735118283,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07382909963244026,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 958.894891588231,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 57468.01445174748,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 81245.40760440734,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.007825022000133686,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.11004046400012157,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 2104.981618916115,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.510095581999849,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 1602.9264328595448,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6698634460001358,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 13621.100122466492,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07341550910051758,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 948.3876784479856,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 64598.690324944495,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 76931.56306580022,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.006925179000063508,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.0902867160000369,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 2016.9267075239113,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.5323653160000958,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 1586.4635653974542,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6768146759998217,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 13632.206381522874,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07335569694392263,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 956.480473236129,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 65739.40793432202,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 79920.29708409953,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.007082393000018783,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos",
+      "group": "disco_datos",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.0905263439999544,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 1036.6537989828364,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 1.0357766740000898,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 1747.0999859731055,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6145852170000126,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 14245.13823830511,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07019938896142157,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 781.083524251223,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 61554.91658764307,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 46924.092866177685,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.011172966000003726,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.10786991600002693,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 978.2755244293616,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 1.0975863109999864,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 1747.2516843865005,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6145318580001913,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 14263.299509506869,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07011000500504623,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 772.6712663528712,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 60362.736586341525,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 46140.49522417689,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.011733936999917205,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.1208355159999428,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 1014.2045560913757,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 1.0587034120001135,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 1691.5861173432747,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6347544550001203,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 14047.65511882866,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07118625788724398,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 326.3286920910651,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 58784.09565659885,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 46143.47168120524,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.01771101099984662,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.12971815499986405,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 945.2019971775924,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 1.1359919120000086,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 1759.1377552132376,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6103796140000668,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 14113.75790457698,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07085285200164217,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 774.5809476020426,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 63771.28861020833,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 46038.06961582199,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.00968345300020701,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.12723081699982686,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 1036.1160758401716,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 1.0363142210001115,
+        "io_mode": "direct",
+        "size_mb": 1024
+      }
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 1703.5281699076925,
+      "unit": "MB/s",
+      "higher_is_better": true,
+      "extra": {
+        "seconds": 0.6303047070000503,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 14120.123913400372,
+      "unit": "IOPS",
+      "higher_is_better": true,
+      "extra": {
+        "avg_latency_ms": 0.07082090823940812,
+        "io_mode": "direct"
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 766.7729869491588,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 63058.469451444915,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 45778.70446116388,
+      "unit": "files/s",
+      "higher_is_better": true,
+      "extra": {
+        "count": 500,
+        "size_kb": 32
+      }
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.010323698000092918,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos_ext4",
+      "group": "disco_datos_ext4",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.125928882999915,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 0,
+      "warmup": true,
+      "value": 2.384874754000066,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 0,
+      "warmup": true,
+      "value": 0.520894761999898,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 0,
+      "warmup": true,
+      "value": 0.20414221100008945,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 1,
+      "warmup": false,
+      "value": 2.387366175000352,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.5209610420001809,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.20450120200030142,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 2,
+      "warmup": false,
+      "value": 14.643938863999665,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 18,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.5193003269996552,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.20463865200008513,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 3,
+      "warmup": false,
+      "value": 2.4003407459999835,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.5237381889996868,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.203937015000065,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 4,
+      "warmup": false,
+      "value": 2.3998138550000476,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.5219115990003047,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.204191450000053,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 5,
+      "warmup": false,
+      "value": 2.400472190000073,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.5205025259997456,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.20367098399992756,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 0,
+      "warmup": true,
+      "value": null,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": true,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 3,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 0,
+      "warmup": true,
+      "value": 0.4013429100000394,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 1,
+      "warmup": false,
+      "value": null,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": true,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 3,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.40145992499992644,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    }
+  ],
+  "summary": [
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos",
+      "unit": "MB/s",
+      "n": 5,
+      "mean": 2036.4791266870857,
+      "median": 2025.254438966423,
+      "stdev": 75.25937950182349,
+      "min": 1926.1194058902677,
+      "max": 2109.113462138711,
+      "p95": 2109.113462138711,
+      "cv_pct": 3.6955635103539874
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos",
+      "unit": "MB/s",
+      "n": 5,
+      "mean": 1597.109429977216,
+      "median": 1598.9039733949705,
+      "stdev": 10.982137545923138,
+      "min": 1585.831404567053,
+      "max": 1611.421773667058,
+      "p95": 1611.421773667058,
+      "cv_pct": 0.6876258658168343
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos",
+      "unit": "IOPS",
+      "n": 5,
+      "mean": 13601.343220528295,
+      "median": 13621.100122466492,
+      "stdev": 36.9519638942906,
+      "min": 13544.794735118283,
+      "max": 13632.206381522874,
+      "p95": 13632.206381522874,
+      "cv_pct": 0.2716787841844883
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos",
+      "unit": "files/s",
+      "n": 5,
+      "mean": 949.3512395421575,
+      "median": 948.3876784479856,
+      "stdev": 8.159398283468741,
+      "min": 941.3016880758762,
+      "max": 958.894891588231,
+      "p95": 958.894891588231,
+      "cv_pct": 0.8594709675002652
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos",
+      "unit": "files/s",
+      "n": 5,
+      "mean": 61636.65437174653,
+      "median": 61604.16759526707,
+      "stdev": 3577.199417810365,
+      "min": 57468.01445174748,
+      "max": 65739.40793432202,
+      "p95": 65739.40793432202,
+      "cv_pct": 5.803688493920118
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos",
+      "unit": "files/s",
+      "n": 5,
+      "mean": 81187.53474581902,
+      "median": 81245.40760440734,
+      "stdev": 2943.6931955963973,
+      "min": 76931.56306580022,
+      "max": 83963.97273729848,
+      "p95": 83963.97273729848,
+      "cv_pct": 3.6257945321439764
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.007108234600082142,
+      "median": 0.007082393000018783,
+      "stdev": 0.0005166221890192022,
+      "min": 0.006412330000102884,
+      "max": 0.007825022000133686,
+      "p95": 0.007825022000133686,
+      "cv_pct": 7.267939482656245
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.09186479480003981,
+      "median": 0.0902867160000369,
+      "stdev": 0.011270942611732664,
+      "min": 0.07889297900010206,
+      "max": 0.11004046400012157,
+      "p95": 0.11004046400012157,
+      "cv_pct": 12.269055448570795
+    },
+    {
+      "category": "disk",
+      "test": "seq_write",
+      "target": "disco_datos_ext4",
+      "unit": "MB/s",
+      "n": 5,
+      "mean": 1002.0903905042675,
+      "median": 1014.2045560913757,
+      "stdev": 39.69435292822659,
+      "min": 945.2019971775924,
+      "max": 1036.6537989828364,
+      "p95": 1036.6537989828364,
+      "cv_pct": 3.9611549321665263
+    },
+    {
+      "category": "disk",
+      "test": "seq_read",
+      "target": "disco_datos_ext4",
+      "unit": "MB/s",
+      "n": 5,
+      "mean": 1729.720742564762,
+      "median": 1747.0999859731055,
+      "stdev": 30.06257290612101,
+      "min": 1691.5861173432747,
+      "max": 1759.1377552132376,
+      "p95": 1759.1377552132376,
+      "cv_pct": 1.738001526277901
+    },
+    {
+      "category": "disk",
+      "test": "rand_read_4k",
+      "target": "disco_datos_ext4",
+      "unit": "IOPS",
+      "n": 5,
+      "mean": 14157.994936923598,
+      "median": 14120.123913400372,
+      "stdev": 92.53244416604778,
+      "min": 14047.65511882866,
+      "max": 14263.299509506869,
+      "p95": 14263.299509506869,
+      "cv_pct": 0.6535702589123417
+    },
+    {
+      "category": "disk",
+      "test": "small_create_fsync",
+      "target": "disco_datos_ext4",
+      "unit": "files/s",
+      "n": 5,
+      "mean": 684.2874834492721,
+      "median": 772.6712663528712,
+      "stdev": 200.1701968714682,
+      "min": 326.3286920910651,
+      "max": 781.083524251223,
+      "p95": 781.083524251223,
+      "cv_pct": 29.252353975915923
+    },
+    {
+      "category": "disk",
+      "test": "small_read_cached",
+      "target": "disco_datos_ext4",
+      "unit": "files/s",
+      "n": 5,
+      "mean": 61506.30137844734,
+      "median": 61554.91658764307,
+      "stdev": 2016.178362102862,
+      "min": 58784.09565659885,
+      "max": 63771.28861020833,
+      "p95": 63771.28861020833,
+      "cv_pct": 3.2780029312725976
+    },
+    {
+      "category": "disk",
+      "test": "small_delete",
+      "target": "disco_datos_ext4",
+      "unit": "files/s",
+      "n": 5,
+      "mean": 46204.966769709135,
+      "median": 46140.49522417689,
+      "stdev": 428.5541927158906,
+      "min": 45778.70446116388,
+      "max": 46924.092866177685,
+      "p95": 46924.092866177685,
+      "cv_pct": 0.9275067653480933
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_5MB",
+      "target": "disco_datos_ext4",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.012125013000013497,
+      "median": 0.011172966000003726,
+      "stdev": 0.0032198081675704113,
+      "min": 0.00968345300020701,
+      "max": 0.01771101099984662,
+      "p95": 0.01771101099984662,
+      "cv_pct": 26.55509043633048
+    },
+    {
+      "category": "disk",
+      "test": "save_sim_100MB",
+      "target": "disco_datos_ext4",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.12231665739991512,
+      "median": 0.125928882999915,
+      "stdev": 0.008701744394124437,
+      "min": 0.10786991600002693,
+      "max": 0.12971815499986405,
+      "p95": 0.12971815499986405,
+      "cv_pct": 7.114112320510873
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "unit": "s",
+      "n": 5,
+      "mean": 4.846386366000024,
+      "median": 2.4003407459999835,
+      "stdev": 5.477001178424711,
+      "min": 2.387366175000352,
+      "max": 14.643938863999665,
+      "p95": 14.643938863999665,
+      "cv_pct": 113.01206228312263
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.5212827365999146,
+      "median": 0.5209610420001809,
+      "stdev": 0.0016633458919814367,
+      "min": 0.5193003269996552,
+      "max": 0.5237381889996868,
+      "p95": 0.5237381889996868,
+      "cv_pct": 0.3190870856055334
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.20418786060008642,
+      "median": 0.204191450000053,
+      "stdev": 0.0003973328384476619,
+      "min": 0.20367098399992756,
+      "max": 0.20463865200008513,
+      "p95": 0.20463865200008513,
+      "cv_pct": 0.1945918025096805
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "unit": "s",
+      "n": 1,
+      "mean": 0.40145992499992644,
+      "median": 0.40145992499992644,
+      "stdev": 0.0,
+      "min": 0.40145992499992644,
+      "max": 0.40145992499992644,
+      "p95": 0.40145992499992644,
+      "cv_pct": 0.0
+    }
+  ]
+}

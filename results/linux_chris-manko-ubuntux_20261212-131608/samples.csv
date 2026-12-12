@@ -1,0 +1,37 @@
+os,category,test,target,group,iteration,warmup,value,unit,higher_is_better,extra
+linux,app,launch_ready,chrome,chrome,0,True,2.39675,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,0,True,0.519983,s,False,{}
+linux,app,close,chrome,chrome,0,True,0.204224,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,1,False,2.39565,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,1,False,0.520553,s,False,{}
+linux,app,close,chrome,chrome,1,False,0.204101,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,2,False,2.39656,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,2,False,0.520786,s,False,{}
+linux,app,close,chrome,chrome,2,False,0.204283,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,3,False,2.4029,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,3,False,0.521181,s,False,{}
+linux,app,close,chrome,chrome,3,False,0.20378,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,4,False,2.40003,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,4,False,0.522401,s,False,{}
+linux,app,close,chrome,chrome,4,False,0.203752,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,5,False,2.39458,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,5,False,0.520917,s,False,{}
+linux,app,close,chrome,chrome,5,False,0.204264,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,0,True,5.93744,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 2, ""close_method"": ""graceful""}"
+linux,app,launch_window,bitwig,daw,0,True,4.06139,s,False,{}
+linux,app,close,bitwig,daw,0,True,0.604456,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,1,False,5.68621,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 2, ""close_method"": ""graceful""}"
+linux,app,launch_window,bitwig,daw,1,False,4.07611,s,False,{}
+linux,app,close,bitwig,daw,1,False,0.604401,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,2,False,6.74819,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 2, ""close_method"": ""graceful""}"
+linux,app,launch_window,bitwig,daw,2,False,4.06453,s,False,{}
+linux,app,close,bitwig,daw,2,False,0.60427,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,3,False,5.67705,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 2, ""close_method"": ""graceful""}"
+linux,app,launch_window,bitwig,daw,3,False,4.06912,s,False,{}
+linux,app,close,bitwig,daw,3,False,0.605298,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,4,False,15.861,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 3, ""close_method"": ""kill""}"
+linux,app,launch_window,bitwig,daw,4,False,4.08427,s,False,{}
+linux,app,close,bitwig,daw,4,False,20.0401,s,False,"{""method"": ""kill""}"
+linux,app,launch_ready,bitwig,daw,5,False,5.67364,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 2, ""close_method"": ""graceful""}"
+linux,app,launch_window,bitwig,daw,5,False,4.05881,s,False,{}
+linux,app,close,bitwig,daw,5,False,0.604684,s,False,"{""method"": ""graceful""}"

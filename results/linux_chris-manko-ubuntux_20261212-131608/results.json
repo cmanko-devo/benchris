@@ -1,0 +1,761 @@
+{
+  "schema_version": 1,
+  "run_id": "8ae31320-019c-4dd4-babe-682c351301ba",
+  "os": "linux",
+  "started_at": "2026-12-12T13:16:08.517354-03:00",
+  "finished_at": "2026-12-12T13:18:52.651995-03:00",
+  "system": {
+    "hostname": "chris-manko-ubuntux",
+    "os_family": "linux",
+    "os_name": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "cpu_model": "AMD Ryzen 7 7735HS with Radeon Graphics",
+    "cpu_logical": 16,
+    "ram_gb": 33.9,
+    "power_profile": "performance",
+    "cpu_governor": "performance",
+    "cpu_epp": "performance",
+    "session_type": "wayland",
+    "desktop": "ubuntu:GNOME",
+    "python": "3.14.4",
+    "uptime_s": 2808.24,
+    "disks": [
+      {
+        "path": "/run/media/cmanko/Nuevo vol/benchris_tmp",
+        "device": "/dev/mapper/LAPTOPCHRIS_Nuevo_vol_5_28_2026",
+        "fs": "ntfs3",
+        "mount_options": "rw,nosuid,nodev,relatime,uid=1000,gid=1000,acl,iocharset=utf8,prealloc",
+        "disk_device": "/dev/nvme1n1",
+        "model": "KBG50ZNT512G LS KIOXIA",
+        "rota": "0",
+        "tran": "nvme",
+        "size": "476,9G",
+        "media": "SSD",
+        "total_gb": 193.3,
+        "free_gb": 20.4,
+        "label": "disco_datos"
+      },
+      {
+        "path": "/home/cmanko/benchris_tmp",
+        "device": "/dev/nvme1n1p4",
+        "fs": "ext4",
+        "mount_options": "rw,relatime",
+        "disk_device": "/dev/nvme1n1",
+        "model": "KBG50ZNT512G LS KIOXIA",
+        "rota": "0",
+        "tran": "nvme",
+        "size": "476,9G",
+        "media": "SSD",
+        "total_gb": 311.6,
+        "free_gb": 263.9,
+        "label": "disco_datos_ext4"
+      }
+    ]
+  },
+  "config": {
+    "iterations": 5,
+    "disks": [
+      {
+        "label": "disco_datos",
+        "path": "/run/media/cmanko/Nuevo vol/benchris_tmp",
+        "note": "KIOXIA KBG50ZNT512G, NTFS (BitLocker desbloqueado) via ntfs3 = D: en Windows"
+      },
+      {
+        "label": "disco_datos_ext4",
+        "path": "~/benchris_tmp",
+        "note": "KIOXIA KBG50ZNT512G, particion ext4 de Ubuntu (sin equivalente en Windows). disco_sistema (UMIS, C:) esta cifrado con BitLocker y no montado"
+      }
+    ],
+    "disk": {
+      "seq_size_mb": 1024,
+      "block_kb": 1024,
+      "random_duration_s": 10,
+      "small_count": 500,
+      "small_size_kb": 32,
+      "save_sizes_mb": [
+        5,
+        100
+      ]
+    },
+    "apps": [
+      {
+        "label": "chrome",
+        "group": "chrome",
+        "candidates": [
+          [
+            "google-chrome"
+          ],
+          [
+            "google-chrome-stable"
+          ],
+          [
+            "chromium"
+          ],
+          [
+            "chromium-browser"
+          ]
+        ],
+        "args": [
+          "--user-data-dir=/tmp/benchris-chrome-profile",
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--ozone-platform=x11",
+          "about:blank"
+        ],
+        "process_regex": "benchris-chrome-profile",
+        "window_title_regex": "",
+        "cpu_idle_pct": 10,
+        "settle_s": 3,
+        "timeout_s": 120,
+        "est_s": 15
+      },
+      {
+        "label": "bitwig",
+        "group": "daw",
+        "candidates": [
+          [
+            "bitwig-studio"
+          ],
+          [
+            "/opt/bitwig-studio/bitwig-studio"
+          ],
+          [
+            "flatpak",
+            "run",
+            "com.bitwig.BitwigStudio"
+          ]
+        ],
+        "args": [],
+        "process_regex": "/opt/bitwig-studio/(bin/|bitwig-studio)",
+        "window_title_regex": "",
+        "cpu_idle_pct": 40,
+        "settle_s": 4,
+        "timeout_s": 240,
+        "est_s": 40,
+        "save": {
+          "enabled": false,
+          "file": "~/Bitwig Studio/Projects/Bench/Bench.bwproject",
+          "timeout_s": 60
+        },
+        "note": "Bitwig en reposo usa ~20-30% de un nucleo (GUI + motor de audio): con 15% nunca se estabiliza. La ventana XWayland no tiene titulo (wmctrl muestra N/A)."
+      }
+    ],
+    "quick": false
+  },
+  "samples": [
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 0,
+      "warmup": true,
+      "value": 2.3967525510001906,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 0,
+      "warmup": true,
+      "value": 0.5199830179999481,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 0,
+      "warmup": true,
+      "value": 0.20422407899968675,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 1,
+      "warmup": false,
+      "value": 2.3956494559997736,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.5205534229999103,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.20410087700020085,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 2,
+      "warmup": false,
+      "value": 2.396564115000274,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.5207864180001707,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.2042825379999158,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 3,
+      "warmup": false,
+      "value": 2.4028968170000553,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.5211805400003868,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.2037800889997925,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 4,
+      "warmup": false,
+      "value": 2.4000340380002854,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.5224010410001938,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 4,
+      "warmup": false,
+      "value": 0.20375236200015934,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 5,
+      "warmup": false,
+      "value": 2.3945785589999105,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 16,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.5209170240000276,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "group": "chrome",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.204264098999829,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 0,
+      "warmup": true,
+      "value": 5.937436942000204,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 2,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 0,
+      "warmup": true,
+      "value": 4.061393843000133,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 0,
+      "warmup": true,
+      "value": 0.6044560200002707,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 1,
+      "warmup": false,
+      "value": 5.68620632000011,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 2,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 1,
+      "warmup": false,
+      "value": 4.076107172999855,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 1,
+      "warmup": false,
+      "value": 0.6044007739997141,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 2,
+      "warmup": false,
+      "value": 6.7481914370000595,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 2,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 2,
+      "warmup": false,
+      "value": 4.064531593000083,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 2,
+      "warmup": false,
+      "value": 0.6042696090003119,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 3,
+      "warmup": false,
+      "value": 5.677052813000046,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 2,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 3,
+      "warmup": false,
+      "value": 4.069124516000102,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 3,
+      "warmup": false,
+      "value": 0.6052978319999056,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 4,
+      "warmup": false,
+      "value": 15.86099223400015,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 3,
+        "close_method": "kill"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 4,
+      "warmup": false,
+      "value": 4.084271569000066,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 4,
+      "warmup": false,
+      "value": 20.040101311999933,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "kill"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 5,
+      "warmup": false,
+      "value": 5.673641906999819,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "timed_out": false,
+        "exited_early": false,
+        "window_detection": "wmctrl",
+        "pids": 2,
+        "close_method": "graceful"
+      }
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 5,
+      "warmup": false,
+      "value": 4.05881127099974,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {}
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "group": "daw",
+      "iteration": 5,
+      "warmup": false,
+      "value": 0.6046844740003507,
+      "unit": "s",
+      "higher_is_better": false,
+      "extra": {
+        "method": "graceful"
+      }
+    }
+  ],
+  "summary": [
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "chrome",
+      "unit": "s",
+      "n": 5,
+      "mean": 2.39794459700006,
+      "median": 2.396564115000274,
+      "stdev": 0.0034421599760599444,
+      "min": 2.3945785589999105,
+      "max": 2.4028968170000553,
+      "p95": 2.4028968170000553,
+      "cv_pct": 0.14354626793155464
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "chrome",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.5211676892001378,
+      "median": 0.5209170240000276,
+      "stdev": 0.000725748844467056,
+      "min": 0.5205534229999103,
+      "max": 0.5224010410001938,
+      "p95": 0.5224010410001938,
+      "cv_pct": 0.13925438194008136
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "chrome",
+      "unit": "s",
+      "n": 5,
+      "mean": 0.2040359929999795,
+      "median": 0.20410087700020085,
+      "stdev": 0.00025639818594149237,
+      "min": 0.20375236200015934,
+      "max": 0.2042825379999158,
+      "p95": 0.2042825379999158,
+      "cv_pct": 0.12566321371617906
+    },
+    {
+      "category": "app",
+      "test": "launch_ready",
+      "target": "bitwig",
+      "unit": "s",
+      "n": 5,
+      "mean": 7.929216942200037,
+      "median": 5.68620632000011,
+      "stdev": 4.4581060771116405,
+      "min": 5.673641906999819,
+      "max": 15.86099223400015,
+      "p95": 15.86099223400015,
+      "cv_pct": 56.22378741317041
+    },
+    {
+      "category": "app",
+      "test": "launch_window",
+      "target": "bitwig",
+      "unit": "s",
+      "n": 5,
+      "mean": 4.07056922439997,
+      "median": 4.069124516000102,
+      "stdev": 0.009939979447643023,
+      "min": 4.05881127099974,
+      "max": 4.084271569000066,
+      "p95": 4.084271569000066,
+      "cv_pct": 0.2441913869947328
+    },
+    {
+      "category": "app",
+      "test": "close",
+      "target": "bitwig",
+      "unit": "s",
+      "n": 5,
+      "mean": 4.491750800200043,
+      "median": 0.6046844740003507,
+      "stdev": 8.691792179611557,
+      "min": 0.6042696090003119,
+      "max": 20.040101311999933,
+      "p95": 20.040101311999933,
+      "cv_pct": 193.505663297805
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+os,category,test,target,group,iteration,warmup,value,unit,higher_is_better,extra
+linux,disk,seq_write,disco_datos,disco_datos,1,False,1926.12,MB/s,True,"{""seconds"": 0.5574637899999288, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos,disco_datos,1,False,1585.83,MB/s,True,"{""seconds"": 0.6770844750001288, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos,disco_datos,1,False,13625.6,IOPS,True,"{""avg_latency_ms"": 0.07339146165639684, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos,disco_datos,1,False,941.302,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos,disco_datos,1,False,58773,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos,disco_datos,1,False,83876.4,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos,disco_datos,1,False,0.00641233,s,False,{}
+linux,disk,save_sim_100MB,disco_datos,disco_datos,1,False,0.078893,s,False,{}
+linux,disk,seq_write,disco_datos,disco_datos,2,False,2025.25,MB/s,True,"{""seconds"": 0.5301762600001894, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos,disco_datos,2,False,1611.42,MB/s,True,"{""seconds"": 0.6663319570000112, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos,disco_datos,2,False,13583.1,IOPS,True,"{""avg_latency_ms"": 0.07362115860515814, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos,disco_datos,2,False,941.691,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos,disco_datos,2,False,61604.2,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos,disco_datos,2,False,83964,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos,disco_datos,2,False,0.00729625,s,False,{}
+linux,disk,save_sim_100MB,disco_datos,disco_datos,2,False,0.0895775,s,False,{}
+linux,disk,seq_write,disco_datos,disco_datos,3,False,2109.11,MB/s,True,"{""seconds"": 0.5090962829999626, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos,disco_datos,3,False,1598.9,MB/s,True,"{""seconds"": 0.6715486620000775, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos,disco_datos,3,False,13544.8,IOPS,True,"{""avg_latency_ms"": 0.07382909963244026, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos,disco_datos,3,False,958.895,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos,disco_datos,3,False,57468,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos,disco_datos,3,False,81245.4,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos,disco_datos,3,False,0.00782502,s,False,{}
+linux,disk,save_sim_100MB,disco_datos,disco_datos,3,False,0.11004,s,False,{}
+linux,disk,seq_write,disco_datos,disco_datos,4,False,2104.98,MB/s,True,"{""seconds"": 0.510095581999849, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos,disco_datos,4,False,1602.93,MB/s,True,"{""seconds"": 0.6698634460001358, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos,disco_datos,4,False,13621.1,IOPS,True,"{""avg_latency_ms"": 0.07341550910051758, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos,disco_datos,4,False,948.388,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos,disco_datos,4,False,64598.7,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos,disco_datos,4,False,76931.6,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos,disco_datos,4,False,0.00692518,s,False,{}
+linux,disk,save_sim_100MB,disco_datos,disco_datos,4,False,0.0902867,s,False,{}
+linux,disk,seq_write,disco_datos,disco_datos,5,False,2016.93,MB/s,True,"{""seconds"": 0.5323653160000958, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos,disco_datos,5,False,1586.46,MB/s,True,"{""seconds"": 0.6768146759998217, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos,disco_datos,5,False,13632.2,IOPS,True,"{""avg_latency_ms"": 0.07335569694392263, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos,disco_datos,5,False,956.48,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos,disco_datos,5,False,65739.4,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos,disco_datos,5,False,79920.3,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos,disco_datos,5,False,0.00708239,s,False,{}
+linux,disk,save_sim_100MB,disco_datos,disco_datos,5,False,0.0905263,s,False,{}
+linux,disk,seq_write,disco_datos_ext4,disco_datos_ext4,1,False,1036.65,MB/s,True,"{""seconds"": 1.0357766740000898, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos_ext4,disco_datos_ext4,1,False,1747.1,MB/s,True,"{""seconds"": 0.6145852170000126, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos_ext4,disco_datos_ext4,1,False,14245.1,IOPS,True,"{""avg_latency_ms"": 0.07019938896142157, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos_ext4,disco_datos_ext4,1,False,781.084,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos_ext4,disco_datos_ext4,1,False,61554.9,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos_ext4,disco_datos_ext4,1,False,46924.1,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos_ext4,disco_datos_ext4,1,False,0.011173,s,False,{}
+linux,disk,save_sim_100MB,disco_datos_ext4,disco_datos_ext4,1,False,0.10787,s,False,{}
+linux,disk,seq_write,disco_datos_ext4,disco_datos_ext4,2,False,978.276,MB/s,True,"{""seconds"": 1.0975863109999864, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos_ext4,disco_datos_ext4,2,False,1747.25,MB/s,True,"{""seconds"": 0.6145318580001913, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos_ext4,disco_datos_ext4,2,False,14263.3,IOPS,True,"{""avg_latency_ms"": 0.07011000500504623, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos_ext4,disco_datos_ext4,2,False,772.671,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos_ext4,disco_datos_ext4,2,False,60362.7,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos_ext4,disco_datos_ext4,2,False,46140.5,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos_ext4,disco_datos_ext4,2,False,0.0117339,s,False,{}
+linux,disk,save_sim_100MB,disco_datos_ext4,disco_datos_ext4,2,False,0.120836,s,False,{}
+linux,disk,seq_write,disco_datos_ext4,disco_datos_ext4,3,False,1014.2,MB/s,True,"{""seconds"": 1.0587034120001135, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos_ext4,disco_datos_ext4,3,False,1691.59,MB/s,True,"{""seconds"": 0.6347544550001203, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos_ext4,disco_datos_ext4,3,False,14047.7,IOPS,True,"{""avg_latency_ms"": 0.07118625788724398, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos_ext4,disco_datos_ext4,3,False,326.329,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos_ext4,disco_datos_ext4,3,False,58784.1,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos_ext4,disco_datos_ext4,3,False,46143.5,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos_ext4,disco_datos_ext4,3,False,0.017711,s,False,{}
+linux,disk,save_sim_100MB,disco_datos_ext4,disco_datos_ext4,3,False,0.129718,s,False,{}
+linux,disk,seq_write,disco_datos_ext4,disco_datos_ext4,4,False,945.202,MB/s,True,"{""seconds"": 1.1359919120000086, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos_ext4,disco_datos_ext4,4,False,1759.14,MB/s,True,"{""seconds"": 0.6103796140000668, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos_ext4,disco_datos_ext4,4,False,14113.8,IOPS,True,"{""avg_latency_ms"": 0.07085285200164217, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos_ext4,disco_datos_ext4,4,False,774.581,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos_ext4,disco_datos_ext4,4,False,63771.3,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos_ext4,disco_datos_ext4,4,False,46038.1,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos_ext4,disco_datos_ext4,4,False,0.00968345,s,False,{}
+linux,disk,save_sim_100MB,disco_datos_ext4,disco_datos_ext4,4,False,0.127231,s,False,{}
+linux,disk,seq_write,disco_datos_ext4,disco_datos_ext4,5,False,1036.12,MB/s,True,"{""seconds"": 1.0363142210001115, ""io_mode"": ""direct"", ""size_mb"": 1024}"
+linux,disk,seq_read,disco_datos_ext4,disco_datos_ext4,5,False,1703.53,MB/s,True,"{""seconds"": 0.6303047070000503, ""io_mode"": ""direct""}"
+linux,disk,rand_read_4k,disco_datos_ext4,disco_datos_ext4,5,False,14120.1,IOPS,True,"{""avg_latency_ms"": 0.07082090823940812, ""io_mode"": ""direct""}"
+linux,disk,small_create_fsync,disco_datos_ext4,disco_datos_ext4,5,False,766.773,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_read_cached,disco_datos_ext4,disco_datos_ext4,5,False,63058.5,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,small_delete,disco_datos_ext4,disco_datos_ext4,5,False,45778.7,files/s,True,"{""count"": 500, ""size_kb"": 32}"
+linux,disk,save_sim_5MB,disco_datos_ext4,disco_datos_ext4,5,False,0.0103237,s,False,{}
+linux,disk,save_sim_100MB,disco_datos_ext4,disco_datos_ext4,5,False,0.125929,s,False,{}
+linux,app,launch_ready,chrome,chrome,0,True,2.38487,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,0,True,0.520895,s,False,{}
+linux,app,close,chrome,chrome,0,True,0.204142,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,1,False,2.38737,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,1,False,0.520961,s,False,{}
+linux,app,close,chrome,chrome,1,False,0.204501,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,2,False,14.6439,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 18, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,2,False,0.5193,s,False,{}
+linux,app,close,chrome,chrome,2,False,0.204639,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,3,False,2.40034,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,3,False,0.523738,s,False,{}
+linux,app,close,chrome,chrome,3,False,0.203937,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,4,False,2.39981,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,4,False,0.521912,s,False,{}
+linux,app,close,chrome,chrome,4,False,0.204191,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,chrome,chrome,5,False,2.40047,s,False,"{""timed_out"": false, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 16, ""close_method"": ""graceful""}"
+linux,app,launch_window,chrome,chrome,5,False,0.520503,s,False,{}
+linux,app,close,chrome,chrome,5,False,0.203671,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,0,True,,s,False,"{""timed_out"": true, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 3, ""close_method"": ""graceful""}"
+linux,app,close,bitwig,daw,0,True,0.401343,s,False,"{""method"": ""graceful""}"
+linux,app,launch_ready,bitwig,daw,1,False,,s,False,"{""timed_out"": true, ""exited_early"": false, ""window_detection"": ""wmctrl"", ""pids"": 3, ""close_method"": ""graceful""}"
+linux,app,close,bitwig,daw,1,False,0.40146,s,False,"{""method"": ""graceful""}"
